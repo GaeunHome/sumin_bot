@@ -1,9 +1,9 @@
 import discord
 from discord.ext import commands
-from core.classes import Cog_Extension
+from core.classes import Cog_Extension, SETTING_PATH
 import json, datetime
 
-with open('setting.json', 'r', encoding='utf8') as jfile:
+with open(SETTING_PATH, 'r', encoding='utf8') as jfile:
     jdata = json.load(jfile)
 
 class Event(Cog_Extension):
@@ -23,7 +23,7 @@ class Event(Cog_Extension):
             parts = content.split(' ', 1)
             if len(parts) > 1:
                 text = parts[1]
-            await msg.channel.send(f'{msg.author.mention} SWITH你好！{reply}')
+            await msg.channel.send(f'{msg.author.mention} SWITH你好！')
 
     @commands.Cog.listener()
     async def on_command_error(self, ctx, error):

@@ -1,8 +1,9 @@
 import discord
 from discord.ext import commands
 import json, os, asyncio
+from core.classes import SETTING_PATH
 
-with open('setting.json', 'r', encoding='utf8') as jfile:
+with open(SETTING_PATH, 'r', encoding='utf8') as jfile:
     jdata = json.load(jfile)
 
 # 建立 Intents 實例並啟用所需的意圖
@@ -18,7 +19,7 @@ async def on_ready():
     game = discord.Game("老婆機器人！！")
 
 async def load_extensions():
-    for filename in os.listdir('./cmds'):
+    for filename in os.listdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cmds')):
         if filename.endswith('.py'):
             await bot.load_extension(f'cmds.{filename[:-3]}')
 

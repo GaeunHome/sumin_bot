@@ -1,0 +1,13 @@
+# 機器人設定（含 Discord Token，請勿上傳）
+setting.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# OS
+.DS_Store
+Thumbs.db

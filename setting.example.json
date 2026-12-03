@@ -1,0 +1,10 @@
+{
+    "TOKEN": "請填入 Discord Bot Token",
+    "channel": "請填入頻道 ID（數字）",
+    "Pic": [
+        "src/pic/sumin1.jpg",
+        "src/pic/sumin2.jpg",
+        "src/pic/sumin3.jpg"
+    ],
+    "time": "0900"
+}
