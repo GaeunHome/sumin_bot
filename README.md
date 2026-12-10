@@ -22,7 +22,7 @@
 | 事件 | 新成員加入 | 在指定頻道發送歡迎訊息 |
 | | 訊息為「裴秀珉」「秀珉」或 @ 機器人 | 自動回覆問候 |
 | | 指令錯誤 | 依錯誤類型回覆（缺少參數、沒有這個指令等） |
-| 排程 | 每日定時 | 在指定時間向頻道發送問候，可用 `>set_channel`、`>set_time` 調整 |
+| 排程 | 每日定時 | 每天到指定時間向頻道發送一次問候，可用 `>set_channel`、`>set_time` 調整 |
 | 管理 | `>load`、`>unload`、`>reload <模組>` | 不重啟機器人，動態載入、卸載或更新指令模組 |
 
 ## 系統設計
@@ -91,7 +91,7 @@ sumin_bot/
    | `Pic` | `>photo` 隨機發送的圖片路徑（相對於專案根目錄） |
    | `time` | 每日定時訊息的時間，格式 `HHMM`（可用 `>set_time` 修改） |
 
-   機器人需在 Developer Portal 開啟 **Message Content Intent**。
+   機器人需在 Developer Portal 的 Bot 頁面開啟 **Message Content Intent** 與 **Server Members Intent**（新成員加入的歡迎訊息需要後者）。沒開的話，啟動時會出現 `PrivilegedIntentsRequired` 錯誤。
 
 3. 啟動機器人
 

@@ -8,23 +8,21 @@ class Task(Cog_Extension):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
-        self.counter = 0
+        # 記下上次發送的日期，每天到時間都會再發一次
+        self.last_sent_date = None
 
         async def time_interval():
             await self.bot.wait_until_ready()
             with open(SETTING_PATH, 'r', encoding='utf8') as jfile:
                 self.channel = self.bot.get_channel(int(json.load(jfile)['channel']))
             while not self.bot.is_closed():
-                now_time = datetime.datetime.now().strftime('%H%M')
+                now = datetime.datetime.now()
                 with open(SETTING_PATH, 'r', encoding='utf8') as jfile:
                     jdata = json.load(jfile)
-                if now_time == jdata['time'] and self.counter == 0:
+                if now.strftime('%H%M') == jdata['time'] and self.last_sent_date != now.date():
                     await self.channel.send('안녕하세요')
-                    self.counter = 1
-                    await asyncio.sleep(1)
-                else:
-                    await asyncio.sleep(1)
-                    pass
+                    self.last_sent_date = now.date()
+                await asyncio.sleep(1)
 
         self.bg_task = asyncio.create_task(time_interval())
 
@@ -35,7 +33,8 @@ class Task(Cog_Extension):
 
     @commands.command()
     async def set_time(self, ctx, time):
-        self.counter = 0
+        # 改了時間就允許當天在新時間再發一次
+        self.last_sent_date = None
         with open(SETTING_PATH, 'r', encoding='utf8') as jfile:
             jdata = json.load(jfile)
         jdata['time'] = time
