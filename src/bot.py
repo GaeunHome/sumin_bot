@@ -10,6 +10,8 @@ with open(SETTING_PATH, 'r', encoding='utf8') as jfile:
 intents = discord.Intents.default()
 # 啟用 message_content 意圖
 intents.message_content = True
+# 啟用 members 意圖，才收得到新成員加入（on_member_join）
+intents.members = True
 # 建立 Bot 實例並傳遞 intents
 bot = commands.Bot(command_prefix='>', intents=intents)
 
